@@ -53,7 +53,7 @@
     "build:ts": "tsc --project tsconfig.build.json",
     "prebuild:ts": "del 'index.*' lib",
     "typecheck": "tsc",
-    "test": "node --conditions=src --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"**/*.test.ts\" \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
+    "test": "node --conditions=src --test \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
     "test:update": "node --conditions=src --test --test-update-snapshots \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
     "test:watch": "node --conditions=src --test --watch \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
     "test:debug": "node --conditions=src --test --inspect-brk \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
