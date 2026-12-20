@@ -88,6 +88,6 @@
     "prettier": "^3.0.0",
     "tsc-alias": "^1.8.2",
     "tsx": "^4.6.2",
-    "typescript": "^5.8.3"
+    "typescript": "^6.0.3"
   }
 }
