@@ -1,5 +1,5 @@
 import { globalIgnores } from 'eslint/config'
-import importPlugin from 'eslint-plugin-import'
+import importPlugin from 'eslint-plugin-import-x'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import unusedImports from 'eslint-plugin-unused-imports'
 import neostandard, { resolveIgnoresFromGitignore } from 'neostandard'
@@ -20,7 +20,7 @@ export default [
     files,
     plugins: {
       'unused-imports': unusedImports,
-      import: importPlugin,
+      'import-x': importPlugin,
     },
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
@@ -31,9 +31,9 @@ export default [
           fixStyle: 'inline-type-imports',
         },
       ],
-      'import/extensions': ['error', 'ignorePackages'],
-      'import/no-duplicates': ['error', { 'prefer-inline': true }],
-      'import/no-relative-parent-imports': 'error',
+      'import-x/extensions': ['error', 'ignorePackages'],
+      'import-x/no-duplicates': ['error', { 'prefer-inline': true }],
+      'no-restricted-imports': ['error', { patterns: ['..', '../**'] }],
       'unused-imports/no-unused-imports': 'error',
       'unused-imports/no-unused-vars': [
         'error',
