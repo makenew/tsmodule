@@ -16,8 +16,6 @@ workflows:
         - 'actions/checkout@v7'
         - 'actions/download-artifact@v8'
         - 'actions/setup-node@v7'
-        - 'damianreeves/write-file-action@v1.3'
-        - 'tj-actions/glob@v22'
     '.github/workflows/format.yml':
         - 'actions/checkout@v7'
         - 'actions/setup-node@v7'
@@ -70,11 +68,6 @@ dependencies:
         commit: 'sha1-ad51787758d9654d5a75150a89a6fa9b3ccef95e'
         owner_id: 19383787
         repo_id: 215775505
-    'damianreeves/write-file-action@v1.3':
-        ref: 'v1.3'
-        commit: 'sha1-6929a9a6d1807689191dcc8bbe62b54d70a32b42'
-        owner_id: 957246
-        repo_id: 258052107
     'js-devtools/npm-publish@v4':
         ref: 'v4'
         commit: 'sha1-adb65b3e0d15329b47ad3b279d8b5afd05ef77ad'
@@ -90,8 +83,3 @@ dependencies:
         commit: 'sha1-ba8f12b1ba51822476f48735ae8e6308bd9f8be6'
         owner_id: 1080923
         repo_id: 191163758
-    'tj-actions/glob@v22':
-        ref: 'v22'
-        commit: 'sha1-2deae40528141fc53131606d56b4e4ce2a486b29'
-        owner_id: 67116787
-        repo_id: 459228619
