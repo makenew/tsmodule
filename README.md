@@ -17,8 +17,8 @@ Bootstrap a new TypeScript module in five minutes or less.
 - Examples with configurable options and arguments powered by [yargs] with [landlubber].
 - Linting with the [JavaScript neostandard Style] using [ESLint].
 - [Prettier] code.
-- Futuristic debuggable unit testing with [AVA].
-- Code coverage reporting with [Istanbul] and [c8].
+- Native TypeScript execution with [Node.js type stripping].
+- Unit testing and code coverage with the [Node.js test runner].
 - Fully automated version management and package publishing with [semantic-release].
 - Continuous checks and tests with [GitHub Actions].
 - [Keep a CHANGELOG].
@@ -26,20 +26,19 @@ Bootstrap a new TypeScript module in five minutes or less.
 - Badges from [Shields.io].
 - Start coding instantly with [GitHub Codespaces].
 
-[AVA]: https://github.com/avajs/ava
 [ECMAScript module]: https://nodejs.org/api/esm.html
 [ESLint]: https://eslint.org/
 [EditorConfig]: https://editorconfig.org/
 [GitHub Actions]: https://github.com/features/actions
 [GitHub Codespaces]: https://github.com/features/codespaces
-[Istanbul]: https://istanbul.js.org/
 [JavaScript neostandard Style]: https://github.com/neostandard/neostandard
 [Keep a CHANGELOG]: https://keepachangelog.com/
 [Node.js]: https://nodejs.org/
+[Node.js test runner]: https://nodejs.org/api/test.html
+[Node.js type stripping]: https://nodejs.org/api/typescript.html
 [Prettier]: https://prettier.io/
 [Shields.io]: https://shields.io/
 [TypeScript]: https://www.typescriptlang.org/
-[c8]: https://github.com/bcoe/c8
 [landlubber]: https://github.com/razor-x/landlubber
 [npm]: https://www.npmjs.com/
 [semantic-release]: https://semantic-release.gitbook.io/semantic-release/

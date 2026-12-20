@@ -9,6 +9,8 @@
     "moduleDetection": "force",
     "target": "es2025",
     "jsx": "react-jsx",
+    "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
     "sourceMap": true,
     "newLine": "lf",
     "verbatimModuleSyntax": true,
@@ -24,10 +26,7 @@
     "noUnusedLocals": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["node"],
-    "paths": {
-      "@makenew/tsmodule": ["./src/index.ts"],
-      "lib/*": ["./src/lib/*"]
-    }
+    "customConditions": ["src"]
   },
   "files": ["src/index.ts"],
   "include": ["src/**/*", "test/**/*", "examples/**/*", "eslint.config.ts"]

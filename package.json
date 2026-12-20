@@ -8,9 +8,17 @@
   "types": "./index.d.ts",
   "exports": {
     ".": {
+      "src": "./src/index.ts",
       "types": "./index.d.ts",
       "default": "./index.js"
     }
+  },
+  "imports": {
+    "#lib/*.js": {
+      "src": "./src/lib/*.ts",
+      "default": "./lib/*.js"
+    },
+    "#test/*.js": "./test/*.ts"
   },
   "module": "index.js",
   "sideEffects": false,
@@ -40,24 +48,23 @@
   ],
   "scripts": {
     "build": "npm run build:ts",
-    "prebuild": "tsx src/index.ts",
+    "prebuild": "node --conditions=src src/index.ts",
     "postbuild": "node ./index.js",
     "build:ts": "tsc --project tsconfig.build.json",
     "prebuild:ts": "del 'index.*' lib",
-    "postbuild:ts": "tsc-alias --project tsconfig.build.json",
     "typecheck": "tsc",
-    "test": "c8 ava",
-    "test:update": "ava --update-snapshots",
-    "test:watch": "ava --watch",
-    "test:debug": "ava debug --break",
+    "test": "node --conditions=src --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"**/*.test.ts\" \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
+    "test:update": "node --conditions=src --test --test-update-snapshots \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
+    "test:watch": "node --conditions=src --test --watch \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
+    "test:debug": "node --conditions=src --test --inspect-brk \"src/**/*.test.ts\" \"test/**/*.test.ts\"",
     "lint": "eslint .",
     "postlint": "prettier --check --ignore-path .gitignore .",
     "postversion": "git push --follow-tags",
-    "example": "tsx examples",
-    "example:inspect": "tsx --inspect examples",
+    "example": "node --conditions=src examples/index.ts",
+    "example:inspect": "node --conditions=src --inspect examples/index.ts",
     "format": "prettier --write --ignore-path .gitignore .",
     "preformat": "eslint --fix .",
-    "report": "c8 report"
+    "report": "node --conditions=src --test --experimental-test-coverage --test-coverage-include=\"src/**/*.ts\" --test-coverage-exclude=\"**/*.test.ts\" --test-reporter=lcov \"src/**/*.test.ts\" \"test/**/*.test.ts\""
   },
   "engines": {
     "node": ">=22.12.0",
@@ -66,7 +73,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^22.12.0 || ^24.11.0 || ^26.0.0"
+      "version": "^22.18.0 || ^24.11.0 || ^26.0.0"
     },
     "packageManager": {
       "name": "npm",
@@ -75,8 +82,6 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "ava": "^6.0.1",
-    "c8": "^10.1.2",
     "del-cli": "^8.0.1",
     "eslint": "^10.17.0",
     "eslint-import-resolver-typescript": "^4.4.6",
@@ -87,8 +92,6 @@
     "landlubber": "^2.0.0",
     "neostandard": "^0.14.2",
     "prettier": "^3.0.0",
-    "tsc-alias": "^1.8.2",
-    "tsx": "^4.6.2",
     "typescript": "^6.0.3"
   }
 }

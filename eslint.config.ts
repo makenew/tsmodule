@@ -1,5 +1,8 @@
 import { globalIgnores } from 'eslint/config'
-import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import {
+  createTypeScriptImportResolver,
+  defaultConditionNames,
+} from 'eslint-import-resolver-typescript'
 import importPlugin from 'eslint-plugin-import-x'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import unusedImports from 'eslint-plugin-unused-imports'
@@ -27,7 +30,11 @@ export default [
       'import-x/parsers': {
         '@typescript-eslint/parser': ['.ts', '.tsx'],
       },
-      'import-x/resolver-next': [createTypeScriptImportResolver()],
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
+          conditionNames: ['src', ...defaultConditionNames],
+        }),
+      ],
     },
     rules: {
       '@typescript-eslint/no-unused-vars': 'off',
@@ -69,7 +76,7 @@ export default [
             ['^node:'],
             ['^@?\\w'],
             ['@makenew/tsmodule'],
-            ['^lib/'],
+            ['^#lib/', '^#test/'],
             ['^'],
             ['^\\.'],
           ],
