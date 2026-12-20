@@ -32,7 +32,7 @@ export default [
       },
       'import-x/resolver-next': [
         createTypeScriptImportResolver({
-          conditionNames: ['src', ...defaultConditionNames],
+          conditionNames: ['@makenew/tsmodule:src', ...defaultConditionNames],
         }),
       ],
     },
