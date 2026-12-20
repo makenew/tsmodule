@@ -7,6 +7,8 @@ Package skeleton for a TypeScript module.
 
 ## Description
 
+<!-- makenew:start -->
+
 Bootstrap a new TypeScript module in five minutes or less.
 
 ### Features
@@ -33,15 +35,12 @@ Bootstrap a new TypeScript module in five minutes or less.
 [GitHub Codespaces]: https://github.com/features/codespaces
 [JavaScript neostandard Style]: https://github.com/neostandard/neostandard
 [Keep a CHANGELOG]: https://keepachangelog.com/
-[Node.js]: https://nodejs.org/
 [Node.js test runner]: https://nodejs.org/api/test.html
 [Node.js type stripping]: https://nodejs.org/api/typescript.html
 [Prettier]: https://prettier.io/
 [Shields.io]: https://shields.io/
 [TypeScript]: https://www.typescriptlang.org/
 [landlubber]: https://github.com/razor-x/landlubber
-[npm]: https://www.npmjs.com/
-[semantic-release]: https://semantic-release.gitbook.io/semantic-release/
 [yargs]: https://yargs.js.org/
 
 ### Bootstrapping a new project
@@ -107,6 +106,8 @@ and summarized under [Releases].
 
 [Releases]: https://github.com/makenew/tsmodule/releases
 
+<!-- makenew:end -->
+
 ## Installation
 
 Add this as a dependency to your project using [npm] with
@@ -156,8 +157,8 @@ $ git clone git@github.com:makenew/tsmodule.git
 
 ### Requirements
 
-Use a version manager such as [mise](https://mise.jdx.dev/) to select [Node.js]
-and [npm] versions that satisfy `devEngines` in [`package.json`](package.json).
+Use a version manager such as [mise] to select [Node.js] and [npm] versions
+that satisfy `devEngines` in [`package.json`](package.json).
 
 Install the development dependencies with
 
@@ -166,7 +167,7 @@ $ npm install
 ```
 
 [Node.js]: https://nodejs.org/
-[npm]: https://www.npmjs.com/
+[mise]: https://mise.jdx.dev/
 
 ### Publishing
 
@@ -223,7 +224,6 @@ Set these additional secrets to enable the action:
 - `GPG_PRIVATE_KEY`: The GitHub user's [GPG private key].
 - `GPG_PASSPHRASE`: The GitHub user's GPG passphrase.
 
-[GitHub Actions]: https://github.com/features/actions
 [GPG private key]: https://github.com/marketplace/actions/import-gpg#prerequisites
 
 ## Contributing
