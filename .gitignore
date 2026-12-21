@@ -1,10 +1,3 @@
-# Parts of this file were adapted from
-# GitHub’s collection of .gitignore file templates
-# which are Copyright (c) 2023 GitHub, Inc.
-# and released under the MIT License.
-# For more details, visit the project page:
-# https://github.com/github/gitignore
-
 # TypeScript build output
 *.d.ts
 *.js
@@ -13,9 +6,6 @@
 
 # Build directories
 package
-
-# Environment versions file
-.versions
 
 # Tern
 .tern-project
